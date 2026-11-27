@@ -1,52 +1,12 @@
 <?php
 require_once __DIR__ . "/conexao/conecta.php";
 
-// Nome da categoria cadastrada no painel
-$nome_categoria = "Processadores";
-
-// Marca escolhida no filtro (0 = todas)
-$codigo_marca = intval($_GET['marca'] ?? 0);
-
-// Marcas que possuem processadores ativos
-$sql_marcas = "SELECT DISTINCT marca.codigo_marca, marca.nome
-               FROM produto
-               INNER JOIN categoria ON categoria.codigo_categoria = produto.codigo_categoria
-               INNER JOIN marca ON marca.codigo_marca = produto.codigo_marca
-               WHERE produto.status = 1
-                 AND categoria.status = 1
-                 AND categoria.nome = ?
-               ORDER BY marca.nome";
-
-$stmt_marcas = mysqli_prepare($conexao, $sql_marcas);
-mysqli_stmt_bind_param($stmt_marcas, "s", $nome_categoria);
-mysqli_stmt_execute($stmt_marcas);
-$marcas = mysqli_stmt_get_result($stmt_marcas);
-
-// Produtos
-$sql = "SELECT produto.codigo_produto, produto.nome, produto.preco_produto,
-               produto.ft_produto_1
+$sql = "SELECT codigo_produto, nome, preco_produto, ft_produto_1
         FROM produto
-        INNER JOIN categoria ON categoria.codigo_categoria = produto.codigo_categoria
-        WHERE produto.status = 1
-          AND categoria.status = 1
-          AND categoria.nome = ?";
+        WHERE status = 1
+        ORDER BY nome";
 
-if ($codigo_marca > 0) {
-  $sql .= " AND produto.codigo_marca = ?";
-}
-
-$sql .= " ORDER BY produto.nome";
-
-$stmt = mysqli_prepare($conexao, $sql);
-
-if ($codigo_marca > 0) {
-  mysqli_stmt_bind_param($stmt, "si", $nome_categoria, $codigo_marca);
-} else {
-  mysqli_stmt_bind_param($stmt, "s", $nome_categoria);
-}
-
-mysqli_stmt_execute($stmt);
-$produtos = mysqli_stmt_get_result($stmt);
+$produtos = mysqli_query($conexao, $sql);
 ?>
 <!doctype html>
 <html lang="pt-br">
@@ -85,21 +45,7 @@ $produtos = mysqli_stmt_get_result($stmt);
 
     <div class="container">
       <div class="row align-items-start">
-        <h2>CPU</h2>
-
-        <!-- Filtro por marca -->
-        <div class="col-12 mb-4 d-flex flex-wrap gap-2">
-          <a href="cpu.php" class="btn btn-sm <?php echo $codigo_marca == 0 ? 'btn-light' : 'btn-outline-light'; ?>">
-            Todas
-          </a>
-
-          <?php foreach ($marcas as $marca) { ?>
-            <a href="cpu.php?marca=<?php echo $marca['codigo_marca']; ?>"
-              class="btn btn-sm <?php echo $codigo_marca == $marca['codigo_marca'] ? 'btn-light' : 'btn-outline-light'; ?>">
-              <?php echo htmlspecialchars($marca['nome']); ?>
-            </a>
-          <?php } ?>
-        </div>
+        <h2>PRODUTOS</h2>
 
         <?php if (mysqli_num_rows($produtos) > 0) { ?>
 
@@ -136,7 +82,7 @@ $produtos = mysqli_stmt_get_result($stmt);
 
         <?php } else { ?>
 
-          <p class="text-center">Nenhuma CPU disponível no momento.</p>
+          <p class="text-center">Nenhum Produto disponível no momento.</p>
 
         <?php } ?>
 
