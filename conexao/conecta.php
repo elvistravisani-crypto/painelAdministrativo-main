@@ -3,7 +3,7 @@
 $servidor = "localhost";
 $usuario = "root";
 $senha ="";
-$banco = "banco_projeto_pi";
+$banco = "meu_banco_projeto_pi";
 
 $conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
 

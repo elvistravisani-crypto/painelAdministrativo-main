@@ -145,7 +145,7 @@
     <section id="localizacao">
       <div class="container">
         <div class="row">
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-12">
             <h4>Estamos Localizados</h4>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.99224877252!2d-47.648162124694906!3d-22.72852947938091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c631a09ac7b2e1%3A0x197834b105f878e3!2sSenac%20Piracicaba!5e0!3m2!1spt-BR!2sbr!4v1780883593613!5m2!1spt-BR!2sbr"
